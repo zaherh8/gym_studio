@@ -28,6 +28,11 @@ config :gym_studio,
 config :elixir, :time_zone_database, Tzdata.TimeZoneDatabase
 
 # Configure the endpoint
+# Community page (#148). Off until there are photos to show: when off,
+# /community returns 404 and nothing on the site links to it. Read at
+# request time, so tests can flip it.
+config :gym_studio, :community_enabled, false
+
 config :gym_studio, GymStudioWeb.Endpoint,
   url: [host: "localhost"],
   adapter: Bandit.PhoenixAdapter,
