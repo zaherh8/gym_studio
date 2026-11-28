@@ -35,6 +35,8 @@ defmodule GymStudioWeb.Router do
       # live "/trainers", TrainersLive, :index
       live "/gallery", GalleryLive, :index
       live "/contact", ContactLive, :index
+      # Returns 404 until :community_enabled is switched on (#148)
+      live "/community", CommunityLive, :index
     end
 
     # Standalone link-in-bio page — minimal layout with no nav/footer
