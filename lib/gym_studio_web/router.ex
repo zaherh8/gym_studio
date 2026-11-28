@@ -46,6 +46,11 @@ defmodule GymStudioWeb.Router do
     live_session :offer, root_layout: {GymStudioWeb.Layouts, :offer} do
       live "/offer", OfferLive, :index
     end
+
+    # Bar menu reached by QR code at the bar — no nav/footer, noindex (#147)
+    live_session :menu, root_layout: {GymStudioWeb.Layouts, :menu} do
+      live "/menu", MenuLive, :index
+    end
   end
 
   # [LANDING-PAGE] All portal and auth routes below are hidden from the UI for
