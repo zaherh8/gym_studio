@@ -1,0 +1,66 @@
+defmodule GymStudioWeb.MenuLiveTest do
+  use GymStudioWeb.ConnCase, async: true
+
+  import Phoenix.LiveViewTest
+
+  describe "bar menu (#147)" do
+    test "renders every item with its price", %{conn: conn} do
+      {:ok, _lv, html} = live(conn, ~p"/menu")
+
+      for {name, price} <- [
+            {"Gatorade", "300 000 LBP"},
+            {"Small Gatorade", "200 000 LBP"},
+            {"Coffee", "200 000 LBP"}
+          ] do
+        assert html =~ name
+        assert html =~ price
+      end
+    end
+
+    test "water is free and highlighted", %{conn: conn} do
+      {:ok, _lv, html} = live(conn, ~p"/menu")
+
+      assert html =~ "Water"
+      assert html =~ "Free 😃"
+      assert html =~ "Stay Hydrated!"
+    end
+
+    test "teases the protein snacks", %{conn: conn} do
+      {:ok, _lv, html} = live(conn, ~p"/menu")
+
+      assert html =~ "data-menu-coming-soon"
+      assert html =~ "Stay tuned for our protein snacks"
+      assert html =~ "🔜"
+    end
+
+    test "lists exactly four items", %{conn: conn} do
+      {:ok, _lv, html} = live(conn, ~p"/menu")
+
+      items = html |> String.split("data-menu-item") |> length() |> Kernel.-(1)
+      assert items == 4
+    end
+
+    test "prices never wrap across lines", %{conn: conn} do
+      {:ok, _lv, html} = live(conn, ~p"/menu")
+
+      # "300 000 LBP" breaking after "300" on a narrow phone reads as a
+      # different price.
+      assert html =~ "whitespace-nowrap"
+    end
+
+    test "uses the standalone layout with no site nav", %{conn: conn} do
+      {:ok, _lv, html} = live(conn, ~p"/menu")
+
+      refute html =~ "sticky top-0"
+      refute html =~ "Contact us on WhatsApp"
+    end
+
+    test "is not indexed by search engines", %{conn: conn} do
+      html = conn |> get(~p"/menu") |> html_response(200)
+
+      assert html =~ ~s(<meta name="robots" content="noindex, nofollow">)
+      assert html =~ ~s(rel="canonical")
+      assert html =~ "/menu"
+    end
+  end
+end
