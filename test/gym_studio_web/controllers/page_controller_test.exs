@@ -325,6 +325,28 @@ defmodule GymStudioWeb.PageControllerTest do
     end
   end
 
+  describe "packages pricing (#146)" do
+    test "GET / shows the entry price inside the packages section", %{conn: conn} do
+      response = conn |> get(~p"/") |> html_response(200)
+
+      [_, rest | _] = String.split(response, ~s(id="packages"))
+      [section | _] = String.split(rest, "</section>")
+
+      assert section =~ "data-packages-from"
+      assert section =~ "Packages start from"
+      assert section =~ "$22"
+    end
+
+    test "GET / entry price sits in the header, before the cards", %{conn: conn} do
+      response = conn |> get(~p"/") |> html_response(200)
+
+      # Read before the visitor starts comparing plans, not after.
+      {price_at, _} = :binary.match(response, "data-packages-from")
+      {cards_at, _} = :binary.match(response, ~s(id="packages-carousel"))
+      assert price_at < cards_at
+    end
+  end
+
   describe "testimonials" do
     test "GET / renders all testimonial authors", %{conn: conn} do
       conn = get(conn, ~p"/")
