@@ -442,6 +442,17 @@
       <p class="text-base sm:text-lg text-gray-600 max-w-2xl mx-auto">
         Pick the package that fits your goals. All include personal training.
       </p>
+
+      <%!-- Entry price (#146). The cards list sessions but no prices, so this is
+           the only price on the page; it sits in the header so it is read
+           before the visitor starts comparing plans. Label and price are
+           stacked centred blocks, so there is no shared baseline to drift. --%>
+      <p data-packages-from class="flex flex-col items-center mt-8">
+        <span class="text-xs font-semibold uppercase tracking-[0.2em] text-gray-500">
+          Starting from
+        </span>
+        <span class="text-5xl font-black text-primary tabular-nums leading-tight">$22</span>
+      </p>
     </div>
 
     <%!-- Mobile: horizontal carousel with scroll-snap | Desktop: 3-column grid --%>
