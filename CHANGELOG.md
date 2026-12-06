@@ -8,7 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [0.11.1] - 2026-11-28
 
 ### Added
-- "Packages start from $22" callout in the packages section header (#146)
+- "Starting from $22" in the packages section header, the first price on the page (#146)
 
 ## [0.11.0] - 2026-09-12
 

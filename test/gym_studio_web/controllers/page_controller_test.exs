@@ -333,7 +333,7 @@ defmodule GymStudioWeb.PageControllerTest do
       [section | _] = String.split(rest, "</section>")
 
       assert section =~ "data-packages-from"
-      assert section =~ "Packages start from"
+      assert section =~ "Starting from"
       assert section =~ "$22"
     end
 

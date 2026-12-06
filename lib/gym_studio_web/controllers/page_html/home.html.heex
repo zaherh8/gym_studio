@@ -445,13 +445,13 @@
 
       <%!-- Entry price (#146). The cards list sessions but no prices, so this is
            the only price on the page; it sits in the header so it is read
-           before the visitor starts comparing plans. --%>
-      <p
-        data-packages-from
-        class="inline-flex items-baseline gap-2 mt-6 px-5 py-2.5 rounded-full bg-primary/10 border border-primary/30"
-      >
-        <span class="text-gray-700 text-sm sm:text-base font-medium">Packages start from</span>
-        <span class="text-primary text-2xl sm:text-3xl font-black tabular-nums">$22</span>
+           before the visitor starts comparing plans. Label and price are
+           stacked centred blocks, so there is no shared baseline to drift. --%>
+      <p data-packages-from class="flex flex-col items-center mt-8">
+        <span class="text-xs font-semibold uppercase tracking-[0.2em] text-gray-500">
+          Starting from
+        </span>
+        <span class="text-5xl font-black text-primary tabular-nums leading-tight">$22</span>
       </p>
     </div>
 
