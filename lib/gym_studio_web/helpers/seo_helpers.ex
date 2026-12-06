@@ -7,8 +7,9 @@ defmodule GymStudioWeb.Helpers.SeoHelpers do
 
   # Both branches, deliberately. This is the text Google shows in results, and
   # it named Horsh Tabet only — so half the local search footprint was missing
-  # from the one tag that actually counts.
-  @description "Private personal training studio in Jal El Dib and Horsh Tabet, Lebanon. One-on-one sessions, certified trainers, flexible scheduling."
+  # from the one tag that actually counts. Leads with the gym's name so it
+  # appears in the snippet itself, not only in the title above it.
+  @description "React Gym: private personal training studio in Jal El Dib and Horsh Tabet, Lebanon. One-on-one sessions, certified trainers, flexible scheduling."
 
   @doc """
   The site description, used for `<meta name="description">`, Open Graph,
@@ -33,7 +34,9 @@ defmodule GymStudioWeb.Helpers.SeoHelpers do
       "address" => %{
         "@type" => "PostalAddress",
         "streetAddress" => "Clover Park Bldg, 4th Floor, Horsh Tabet",
-        "addressLocality" => "Horsh Tabet",
+        # The municipality. Horsh Tabet is a neighbourhood within Sin El Fil,
+        # so it belongs in the street line, not here.
+        "addressLocality" => "Sin El Fil",
         "addressCountry" => "LB"
       },
       "geo" => %{
@@ -51,8 +54,8 @@ defmodule GymStudioWeb.Helpers.SeoHelpers do
           "telephone" => "+961 70 379 764",
           "address" => %{
             "@type" => "PostalAddress",
-            "streetAddress" => "Clover Park, 4th floor",
-            "addressLocality" => "Horsh Tabet",
+            "streetAddress" => "Clover Park, 4th floor, Horsh Tabet",
+            "addressLocality" => "Sin El Fil",
             "addressCountry" => "LB"
           },
           "geo" => %{

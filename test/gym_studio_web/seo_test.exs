@@ -57,6 +57,27 @@ defmodule GymStudioWeb.SeoTest do
       end
     end
 
+    test "addresses use the municipality as the locality" do
+      {:ok, decoded} = Jason.decode(SeoHelpers.json_ld())
+
+      # Horsh Tabet is a neighbourhood of Sin El Fil: it belongs in the street
+      # line, while the locality is the municipality.
+      assert decoded["address"]["addressLocality"] == "Sin El Fil"
+      assert decoded["address"]["streetAddress"] =~ "Horsh Tabet"
+
+      localities = Map.new(decoded["department"], &{&1["name"], &1["address"]["addressLocality"]})
+      assert localities["React — Horsh Tabet"] == "Sin El Fil"
+      assert localities["React — Jal El Dib"] == "Jal El Dib"
+    end
+
+    test "each branch carries its own number" do
+      {:ok, decoded} = Jason.decode(SeoHelpers.json_ld())
+
+      phones = Map.new(decoded["department"], &{&1["name"], &1["telephone"]})
+      assert phones["React — Horsh Tabet"] == "+961 70 379 764"
+      assert phones["React — Jal El Dib"] == "+961 71 633 970"
+    end
+
     test "phone matches a real branch line" do
       json = SeoHelpers.json_ld()
       {:ok, decoded} = Jason.decode(json)
@@ -95,6 +116,11 @@ defmodule GymStudioWeb.SeoTest do
   end
 
   describe "root layout SEO meta tags" do
+    test "description leads with the gym's name" do
+      # So the name shows in the search snippet, not only in the title.
+      assert String.starts_with?(SeoHelpers.description(), "React Gym:")
+    end
+
     test "description names both branches" do
       html = build_conn() |> get("/") |> html_response(200)
 
