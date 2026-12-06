@@ -187,14 +187,25 @@ defmodule GymStudioWeb.PageControllerTest do
     test "GET / renders every trainer with a photo", %{conn: conn} do
       response = conn |> get(~p"/") |> html_response(200)
 
-      for slug <- ~w(mario lynn maroun elio sandy chris) do
+      for slug <- ~w(elio lynn sandy chris maroun) do
         assert response =~ "/images/trainers/#{slug}-400w.jpg 400w"
         assert response =~ "/images/trainers/#{slug}-800w.jpg 800w"
       end
 
-      for name <- ~w(Mario Lynn Maroun Elio Sandy Chris) do
+      for name <- ~w(Elio Lynn Sandy Chris Maroun) do
         assert response =~ name
       end
+    end
+
+    test "GET / no longer lists Mario", %{conn: conn} do
+      response = conn |> get(~p"/") |> html_response(200)
+
+      [_, rest | _] = String.split(response, ~s(id="trainers"))
+      [section | _] = String.split(rest, ~s(id="packages"))
+
+      refute section =~ "Mario"
+      refute section =~ "trainers/mario-"
+      refute response =~ "HYROX"
     end
 
     test "GET / leads with Elio, then Lynn", %{conn: conn} do
@@ -206,7 +217,7 @@ defmodule GymStudioWeb.PageControllerTest do
       # Elio is founder and head of training, so he leads. Order below that is
       # not a ranking, but the first two are deliberate.
       order =
-        ~w(elio lynn sandy mario chris maroun)
+        ~w(elio lynn sandy chris maroun)
         |> Enum.map(fn slug ->
           {slug, :binary.match(section, "trainers/#{slug}-") |> elem(0)}
         end)
@@ -218,7 +229,6 @@ defmodule GymStudioWeb.PageControllerTest do
     test "GET / renders the bios that exist", %{conn: conn} do
       response = conn |> get(~p"/") |> html_response(200)
 
-      assert response =~ "HYROX Certified Coach"
       assert response =~ "four years of experience in personal training"
       assert response =~ "Sports Science at UA University"
       assert response =~ "React&#39;s founder and head of training"
@@ -257,7 +267,7 @@ defmodule GymStudioWeb.PageControllerTest do
 
       # The distinguishing ones are still there.
       assert section =~ "Post-Rehabilitation"
-      assert section =~ "HYROX"
+      assert section =~ "Special Populations"
     end
 
     test "GET / omits the specializations line when the list is empty", %{conn: conn} do
@@ -299,10 +309,10 @@ defmodule GymStudioWeb.PageControllerTest do
       assert response =~ "snap-mandatory"
 
       slides = response |> String.split("data-trainer-slide") |> length() |> Kernel.-(1)
-      assert slides == 6
+      assert slides == 5
 
       dots = response |> String.split("data-trainer-dot") |> length() |> Kernel.-(1)
-      assert dots == 6
+      assert dots == 5
     end
 
     test "GET / carousel slides are narrower than the viewport on mobile", %{conn: conn} do
