@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.11.3] - 2026-12-06
+
+### Fixed
+- Search description now names both branches and leads with "React Gym" (#143)
+- Structured data lists both branches with their own address, phone, and map location
+- Removed the old main phone number (+961 71 104 483), which matched neither branch
+- Removed the ignored keywords tag, which listed Sin El Fil as if it were a branch
+
 ## [0.11.2] - 2026-12-06
 
 ### Removed
