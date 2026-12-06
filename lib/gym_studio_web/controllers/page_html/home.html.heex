@@ -1120,6 +1120,15 @@
               Locations
             </a>
           </li>
+          <%!-- Only once the community page is switched on (#148) --%>
+          <li :if={GymStudioWeb.CommunityLive.enabled?()}>
+            <a
+              href={~p"/community"}
+              class="text-neutral-content/70 hover:text-primary transition-colors"
+            >
+              Community
+            </a>
+          </li>
         </ul>
       </div>
 
