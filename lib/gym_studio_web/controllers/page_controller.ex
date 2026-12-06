@@ -104,13 +104,6 @@ defmodule GymStudioWeb.PageController do
         "Sandy trains athletes across all sports and age groups, and works with clients returning from injury of any kind. She studied personal training, strength and conditioning, and post-rehabilitation at Step Ahead Sports School, and has four years in the field. Her continued study includes workshops in youth athletic development, applied sports science, and speed and agility."
     },
     %{
-      name: "Mario",
-      slug: "mario",
-      specializations: ["Hybrid Training", "HYROX", "Calisthenics"],
-      bio:
-        "Certified Personal Trainer and HYROX Certified Coach specialising in hybrid training, combining running and strength work to balance physical performance with overall development. He has coached athletes for HYROX Paris and self-coached his own preparation for HYROX Turkey. He also teaches calisthenics fundamentals and progressive bodyweight training, helping clients build strength, control, and movement efficiency."
-    },
-    %{
       name: "Chris",
       slug: "chris",
       specializations: ["Strength & Conditioning", "Post-Injury Rehabilitation"],
