@@ -41,11 +41,23 @@ defmodule GymStudioWeb.MenuLiveTest do
     end
 
     test "prices never wrap across lines", %{conn: conn} do
-      {:ok, _lv, html} = live(conn, ~p"/menu")
+      html = conn |> get(~p"/menu") |> html_response(200)
 
       # "300 000 LBP" breaking after "300" on a narrow phone reads as a
       # different price.
-      assert html =~ "whitespace-nowrap"
+      assert html =~ ~s(class="menu-price")
+      assert html =~ ~r/\.menu-price \{[^}]*white-space: nowrap/
+    end
+
+    test "prices come from BarMenu", %{conn: conn} do
+      {:ok, view, _html} = live(conn, ~p"/menu")
+
+      for item <- GymStudioWeb.BarMenu.items() do
+        assert has_element?(view, "[data-menu-item]", item.name)
+        assert has_element?(view, ".menu-price", item.price)
+      end
+
+      assert has_element?(view, "[data-menu-item].highlight", "Water")
     end
 
     test "uses the standalone layout with no site nav", %{conn: conn} do

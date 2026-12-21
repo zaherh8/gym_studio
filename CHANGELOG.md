@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 - Bar menu page at `/menu` with drink prices, reached by QR code at the bar (#147)
+- Same bold poster style as the menu on the studio tablet
+- Prices live in one place, shared with the tablet
 
 ## [0.11.3] - 2026-12-06
 
