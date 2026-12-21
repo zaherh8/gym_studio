@@ -51,6 +51,11 @@ defmodule GymStudioWeb.Router do
     live_session :menu, root_layout: {GymStudioWeb.Layouts, :menu} do
       live "/menu", MenuLive, :index
     end
+
+    # In-studio tablet display (hidden, noindex)
+    live_session :display, root_layout: {GymStudioWeb.Layouts, :display} do
+      live "/display", DisplayLive, :index
+    end
   end
 
   # [LANDING-PAGE] All portal and auth routes below are hidden from the UI for
