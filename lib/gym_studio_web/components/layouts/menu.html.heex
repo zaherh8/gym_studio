@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="csrf-token" content={get_csrf_token()} />
+    <meta name="description" content="Drinks and snacks at the React Gym bar." />
+    <%!-- An in-gym page reached by QR code, with LBP prices that change. There
+         is nothing here worth ranking for, and a stale price in search
+         results would be worse than none. --%>
+    <meta name="robots" content="noindex, nofollow" />
+    <meta property="og:title" content="React — Bar Menu" />
+    <meta property="og:description" content="Drinks and snacks at the React Gym bar." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={GymStudioWeb.Endpoint.url() <> "/menu"} />
+    <meta property="og:site_name" content="React Gym" />
+    <link rel="canonical" href={GymStudioWeb.Endpoint.url() <> "/menu"} />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#ffffff" />
+    <.live_title default="React — Bar Menu">
+      {assigns[:page_title]}
+    </.live_title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700&family=Big+Shoulders+Display:wght@800;900&display=swap"
+    />
+    <%!-- Same poster style as the menu slide on the in-studio tablet (/display). --%>
+    <style>
+      :root { --red: oklch(55% 0.25 25); --ink: #1d1a19; }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body { background: #fff; color: var(--ink); }
+      body { font-family: Archivo, "Helvetica Neue", Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+      ul { list-style: none; }
+
+      .menu {
+        max-width: 480px;
+        margin: 0 auto;
+        padding: max(28px, env(safe-area-inset-top)) 24px max(40px, env(safe-area-inset-bottom));
+        overflow-x: clip;
+      }
+      .display-type {
+        font-family: "Big Shoulders Display", Impact, "Arial Narrow", sans-serif;
+        font-weight: 900;
+        line-height: 0.86;
+        letter-spacing: -0.01em;
+      }
+      .menu-logo { display: inline-block; }
+      .menu-logo img { height: 30px; width: auto; display: block; }
+      .menu-logo:focus-visible { outline: 3px solid var(--red); outline-offset: 4px; }
+
+      .menu-title { font-size: clamp(120px, 44vw, 190px); color: var(--red); margin: 26px 0 20px; }
+      .menu-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 16px;
+        padding: 20px 0;
+        border-top: 3px solid var(--ink);
+      }
+      .menu-name { font-size: clamp(40px, 13vw, 58px); font-weight: 800; }
+      .menu-price { font-weight: 700; font-size: 20px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+      .menu-row.highlight { background: var(--red); color: #fff; border: 0; margin: 0 -24px; padding: 22px 24px; }
+      .menu-note {
+        display: block;
+        font-family: Archivo, "Helvetica Neue", Arial, sans-serif;
+        font-weight: 500;
+        font-size: 15px;
+        letter-spacing: 0;
+        line-height: 1.2;
+        margin-top: 6px;
+      }
+      .menu-soon { margin-top: 32px; font-size: 17px; font-weight: 700; line-height: 1.4; }
+
+      /* Wider screens: keep the red water row inside the column. */
+      @media (min-width: 528px) {
+        .menu-row.highlight { margin: 0; border-radius: 16px; }
+      }
+    </style>
+    <script defer phx-track-static type="text/javascript" src={~p"/assets/js/app.js"}>
+    </script>
+  </head>
+  <body>
+    {@inner_content}
+  </body>
+</html>
