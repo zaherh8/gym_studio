@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="csrf-token" content={get_csrf_token()} />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#1d1a19" />
+    <.live_title default="React Gym" suffix=" · Display">
+      {assigns[:page_title]}
+    </.live_title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700&family=Big+Shoulders+Display:wght@800;900&display=swap"
+    />
+    <style>
+      /* Designed at 800x1280 (portrait). 1u = 1px at that size, scaled to fit. */
+      :root {
+        --u: min(0.125vw, 0.078125vh);
+        --red: oklch(55% 0.25 25);
+        --ink: #1d1a19;
+        --paper: #ffffff;
+      }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body { height: 100%; background: var(--ink); overflow: hidden; cursor: none; }
+      body { font-family: Archivo, "Helvetica Neue", Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+
+      .stage { position: fixed; inset: 0; display: grid; place-items: center; }
+      .slide {
+        grid-area: 1 / 1;
+        width: calc(800 * var(--u));
+        height: calc(1280 * var(--u));
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        padding: calc(72 * var(--u)) calc(64 * var(--u)) calc(96 * var(--u));
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 600ms ease, visibility 0s linear 600ms;
+      }
+      .slide[data-active] { opacity: 1; visibility: visible; transition: opacity 600ms ease; }
+      @media (prefers-reduced-motion: reduce) { .slide, .slide[data-active] { transition: none; } }
+
+      .theme-paper { background: var(--paper); color: var(--ink); }
+      .theme-red { background: var(--red); color: #fff; }
+      .theme-ink { background: var(--ink); color: #fff; }
+
+      .display-type {
+        font-family: "Big Shoulders Display", Impact, "Arial Narrow", sans-serif;
+        font-weight: 900;
+        line-height: 0.86;
+        letter-spacing: -0.01em;
+      }
+
+      .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: calc(56 * var(--u)); }
+      .top img { height: calc(56 * var(--u)); width: auto; }
+      .clock { font-weight: 700; font-size: calc(34 * var(--u)); font-variant-numeric: tabular-nums; }
+
+      .progress {
+        position: absolute;
+        left: calc(64 * var(--u));
+        right: calc(64 * var(--u));
+        bottom: calc(48 * var(--u));
+        display: flex;
+        gap: calc(12 * var(--u));
+      }
+      .progress i { flex: 1; height: calc(8 * var(--u)); border-radius: calc(4 * var(--u)); background: currentColor; opacity: 0.25; }
+      .progress i.on { opacity: 1; }
+
+      /* Menu */
+      .menu-title { font-size: calc(260 * var(--u)); color: var(--red); margin-bottom: calc(40 * var(--u)); }
+      .menu-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: calc(24 * var(--u));
+        padding: calc(26 * var(--u)) 0;
+        border-top: calc(4 * var(--u)) solid var(--ink);
+      }
+      .menu-name { font-size: calc(84 * var(--u)); font-weight: 800; }
+      .menu-price { font-weight: 700; font-size: calc(42 * var(--u)); font-variant-numeric: tabular-nums; white-space: nowrap; }
+      .menu-row.highlight {
+        background: var(--red);
+        color: #fff;
+        border: 0;
+        margin: 0 calc(-64 * var(--u));
+        padding: calc(30 * var(--u)) calc(64 * var(--u));
+      }
+      .menu-note {
+        display: block;
+        font-family: Archivo, "Helvetica Neue", Arial, sans-serif;
+        font-weight: 500;
+        font-size: calc(30 * var(--u));
+        letter-spacing: 0;
+        line-height: 1.2;
+        margin-top: calc(10 * var(--u));
+      }
+      .menu-soon { margin-top: auto; font-size: calc(34 * var(--u)); font-weight: 700; }
+
+      /* Hours */
+      .hours-title { font-size: calc(130 * var(--u)); margin-bottom: calc(64 * var(--u)); }
+      .hours-group { margin-bottom: calc(48 * var(--u)); }
+      .hours-label { font-weight: 700; font-size: calc(40 * var(--u)); margin-bottom: calc(12 * var(--u)); }
+      .hours-dates { font-size: calc(150 * var(--u)); }
+
+      /* Message */
+      .message-title { font-size: calc(168 * var(--u)); margin-top: calc(80 * var(--u)); }
+      .message-body {
+        font-size: calc(40 * var(--u));
+        line-height: 1.35;
+        font-weight: 500;
+        max-width: calc(600 * var(--u));
+        margin-top: calc(64 * var(--u));
+      }
+
+      /* QR */
+      .qr-title { font-size: calc(120 * var(--u)); }
+      .qr-plate {
+        background: #fff;
+        border-radius: calc(40 * var(--u));
+        padding: calc(40 * var(--u));
+        width: calc(470 * var(--u));
+        margin: calc(48 * var(--u)) auto 0;
+      }
+      .qr-plate img { width: 100%; display: block; }
+      .qr-caption { font-size: calc(40 * var(--u)); font-weight: 700; text-align: center; line-height: 1.3; margin-top: calc(40 * var(--u)); }
+    </style>
+    <script defer phx-track-static type="text/javascript" src={~p"/assets/js/app.js"}>
+    </script>
+  </head>
+  <body>
+    {@inner_content}
+  </body>
+</html>

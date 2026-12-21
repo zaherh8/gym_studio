@@ -26,6 +26,7 @@ import topbar from "../vendor/topbar"
 import { init as initTestimonialCarousel } from "./testimonial_carousel"
 import { init as initCountUp } from "./count_up"
 import { init as initTrainerCarousel } from "./trainer_carousel"
+import { DisplayRotator } from "./display_rotator"
 initTestimonialCarousel()
 initCountUp()
 initTrainerCarousel()
@@ -176,7 +177,7 @@ function listen(event, fn) {
   return () => window.removeEventListener(event, fn)
 }
 
-const Hooks = { ProgressChart, FlashAutoDismiss, MobileBottomNav }
+const Hooks = { ProgressChart, FlashAutoDismiss, MobileBottomNav, DisplayRotator }
 
 const csrfToken = document.querySelector("meta[name='csrf-token']").getAttribute("content")
 const liveSocket = new LiveSocket("/live", Socket, {
