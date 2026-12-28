@@ -189,6 +189,9 @@
           <% else %>
             <%!-- [LANDING-PAGE] Hidden for landing page release - see #92 --%>
             <%!-- Logged Out Nav - auth links hidden --%>
+            <%!-- Section links + booking button, home page only: the links
+                 and the booking modal both live on that page (#155) --%>
+            <GymStudioWeb.Layouts.landing_nav :if={@conn.request_path == "/"} />
           <% end %>
         </div>
       </nav>
