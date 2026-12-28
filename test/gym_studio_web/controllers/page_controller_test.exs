@@ -516,4 +516,43 @@ defmodule GymStudioWeb.PageControllerTest do
       assert jal_el_dib =~ "https://wa.me/96171633970?text=Hello"
     end
   end
+
+  describe "hero (#160)" do
+    setup %{conn: conn} do
+      %{doc: conn |> get(~p"/") |> html_response(200) |> LazyHTML.from_document()}
+    end
+
+    test "the headline is the page's only main heading", %{doc: doc} do
+      h1 = LazyHTML.query(doc, "h1")
+
+      assert Enum.count(h1) == 1
+      assert LazyHTML.text(h1) =~ "Private Training."
+      assert LazyHTML.text(h1) =~ "Built Around You."
+    end
+
+    test "is shorter than the screen and has no second logo", %{doc: doc} do
+      hero = LazyHTML.query(doc, "section:has(h1)")
+
+      assert [class] = LazyHTML.attribute(hero, "class")
+      assert class =~ "min-h-[min(76svh,700px)]"
+      refute class =~ "min-h-screen"
+
+      # The logo sits in the top bar; the hero does not repeat it.
+      assert Enum.empty?(LazyHTML.query(hero, "img[alt='React']"))
+
+      assert Enum.count(
+               LazyHTML.query(doc, "header img[alt='React'], header img[alt='React Gym']")
+             ) >= 1
+    end
+
+    test "keeps the offer and the booking button", %{doc: doc} do
+      hero = LazyHTML.query(doc, "section:has(h1)")
+
+      assert LazyHTML.text(hero) =~ "Your first session is on us."
+      assert LazyHTML.text(hero) =~ "Jal El Dib & Horsh Tabet"
+
+      assert hero |> LazyHTML.query("button[data-wa-message]") |> LazyHTML.text() |> String.trim() ==
+               "Book Your Free First Session"
+    end
+  end
 end

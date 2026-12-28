@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.16.0] - 2026-12-28
+
+### Changed
+- Hero is shorter (about three quarters of the screen), so the next section shows below it (#160)
+- The headline leads the hero and is bigger; the logo stays in the top bar only
+- "Built Around You." is easy to read on desktop: the red tint over the photo is gone
+
+### Removed
+- Bouncing arrow at the bottom of the hero
+
 ## [0.15.0] - 2026-12-28
 
 ### Added

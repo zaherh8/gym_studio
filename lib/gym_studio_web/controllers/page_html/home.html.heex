@@ -5,8 +5,13 @@
 <%!-- Always-reachable contact path, at every scroll position (#138) --%>
 <Layouts.floating_whatsapp_button />
 
-<%!-- Hero Section - Dark with optional background image --%>
-<section class="relative min-h-screen flex items-center justify-center overflow-hidden">
+<%!-- Hero Section - Dark with optional background image.
+
+     About three quarters of the screen, capped at 700px (#160), so the top of
+     the next section shows and the visitor sees there is more below. It is a
+     minimum: on a short phone the hero grows to fit, so the offer and the
+     booking button are never cut off. --%>
+<section class="relative min-h-[min(76svh,700px)] flex items-center justify-center overflow-hidden">
   <%!-- Background: Dark gradient that works standalone or with an image overlay --%>
   <div class="absolute inset-0 bg-gradient-to-br from-neutral via-base-300 to-neutral"></div>
   <%!-- Two different photos, by viewport — not two crops of one.
@@ -37,11 +42,12 @@
   </picture>
   <%!-- The training photo is brighter and busier than the studio shot, so the
        phone overlay is heavier — white text needs the contrast. Desktop keeps
-       the original lighter gradient; stacking the heavy one on an already
-       dark image just turns it to mud. --%>
+       a lighter one; stacking the heavy one on an already dark image just
+       turns it to mud. It is neutral black, with no red tint: the red headline
+       line was red on dark red and hard to read (#160). --%>
   <div class="absolute inset-0 bg-gradient-to-b from-black/75 via-black/80 to-black/85 sm:hidden">
   </div>
-  <div class="absolute inset-0 hidden sm:block bg-gradient-to-br from-black/80 via-black/60 to-primary/30">
+  <div class="absolute inset-0 hidden sm:block bg-gradient-to-br from-black/85 via-black/70 to-black/80">
   </div>
 
   <%!-- Subtle pattern overlay for texture --%>
@@ -51,26 +57,22 @@
   >
   </div>
 
-  <div class="relative z-10 container mx-auto px-4 py-20 sm:py-24 md:py-32">
+  <div class="relative z-10 container mx-auto px-4 py-12 sm:py-16 md:py-20">
     <div class="max-w-4xl mx-auto text-center">
-      <%!-- Logo --%>
-      <h1 class="mb-8 flex items-center justify-center">
-        <img
-          src={~p"/images/logo/react-wordmark-dark.svg"}
-          alt="React"
-          class="h-16 sm:h-20 md:h-28 lg:h-36 w-auto"
-        />
-      </h1>
+      <%!-- Headline, and the page's main heading. Names the category and the
+           differentiator; the branch line carries both locations for local
+           search and the "is it near me?" question every local visitor asks
+           first.
 
-      <%!-- Headline. Names the category and the differentiator; the branch
-           line carries both locations for local search and the "is it near
-           me?" question every local visitor asks first. --%>
-      <p class="text-2xl sm:text-3xl md:text-4xl text-white font-semibold mb-3 leading-tight">
+           No logo here: the top bar right above already shows it (#155), so
+           the headline leads (#160). The phone size is fluid so "Built Around
+           You." stays on one line down to 320px. --%>
+      <h1 class="text-[clamp(1.875rem,9vw,2.5rem)] sm:text-5xl md:text-6xl lg:text-7xl text-white font-bold tracking-tight mb-4 sm:mb-5 leading-[1.05]">
         <%!-- Each sentence stays whole on its own line rather than wrapping
              mid-phrase and orphaning a word. --%>
         <span class="block">Private Training.</span>
         <span class="block text-primary">Built Around You.</span>
-      </p>
+      </h1>
 
       <p class="text-base sm:text-lg text-white/70 mb-8">
         Jal El Dib &amp; Horsh Tabet
@@ -113,26 +115,6 @@
         </button>
       </div>
     </div>
-  </div>
-
-  <%!-- Scroll indicator --%>
-  <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
-    <a href="#why-us" class="block">
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        class="h-8 w-8 text-white/50 hover:text-white/80 transition-colors"
-        fill="none"
-        viewBox="0 0 24 24"
-        stroke="currentColor"
-      >
-        <path
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          stroke-width="2"
-          d="M19 14l-7 7m0 0l-7-7m7 7V3"
-        />
-      </svg>
-    </a>
   </div>
 </section>
 
