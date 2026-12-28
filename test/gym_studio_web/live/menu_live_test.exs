@@ -10,7 +10,8 @@ defmodule GymStudioWeb.MenuLiveTest do
       for {name, price} <- [
             {"Gatorade", "300 000 LBP"},
             {"Small Gatorade", "200 000 LBP"},
-            {"Coffee", "200 000 LBP"}
+            {"Coffee", "200 000 LBP"},
+            {"Mak Bar", "250 000 LBP"}
           ] do
         assert html =~ name
         assert html =~ price
@@ -33,11 +34,11 @@ defmodule GymStudioWeb.MenuLiveTest do
       assert html =~ "🔜"
     end
 
-    test "lists exactly four items", %{conn: conn} do
+    test "lists exactly five items", %{conn: conn} do
       {:ok, _lv, html} = live(conn, ~p"/menu")
 
       items = html |> String.split("data-menu-item") |> length() |> Kernel.-(1)
-      assert items == 4
+      assert items == 5
     end
 
     test "prices never wrap across lines", %{conn: conn} do
