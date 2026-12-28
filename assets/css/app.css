@@ -120,6 +120,23 @@
 
 /* This file is for your main application CSS */
 
+/* Landing page top bar (#155): a jump to a section should land with the
+   heading clear of the sticky header, and scroll there smoothly. Scoped to
+   pages that render the bar so LiveView navigation elsewhere is unaffected. */
+html:has([data-landing-nav]) section[id] {
+  scroll-margin-top: 4rem;
+}
+@media (min-width: 640px) {
+  html:has([data-landing-nav]) section[id] {
+    scroll-margin-top: 5rem;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:has([data-landing-nav]) {
+    scroll-behavior: smooth;
+  }
+}
+
 /* ==========================================================================
    Reusable Text Color Utilities for Light/Dark Backgrounds
    ========================================================================== */

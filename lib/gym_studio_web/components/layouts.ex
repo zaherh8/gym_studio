@@ -43,6 +43,92 @@ defmodule GymStudioWeb.Layouts do
     """
   end
 
+  # Sections linked from the landing page top bar: {label, section id}.
+  @landing_sections [
+    {"Why React", "why-us"},
+    {"Trainers", "trainers"},
+    {"Plans", "packages"},
+    {"Locations", "locations"},
+    {"Opening hours", "hours"}
+  ]
+
+  @doc "Sections linked from the landing page top bar, as `{label, section_id}`."
+  def landing_sections, do: @landing_sections
+
+  @doc """
+  Renders the landing page top bar: section links, a booking button, and a
+  menu for phones (#155).
+
+  The booking button opens the shared branch picker modal, so the caller must
+  render `BranchPickerComponent.branch_picker_modal/1` with a matching
+  `modal_id`. Only the home page does, which is why the root layout renders
+  this there and nowhere else.
+
+  The phone menu is a native `<details>`, so it opens without JavaScript.
+  `assets/js/landing_nav.js` adds the rest: it closes the menu after a tap
+  and marks the link of the section in view with `aria-current`.
+
+  ## Examples
+
+      <Layouts.landing_nav />
+  """
+  attr :modal_id, :string, default: "whatsapp-modal"
+
+  def landing_nav(assigns) do
+    assigns = assign(assigns, :sections, @landing_sections)
+
+    ~H"""
+    <div data-landing-nav class="flex items-center gap-1 sm:gap-2 lg:gap-7">
+      <ul class="hidden lg:flex items-center gap-7" aria-label="Page sections">
+        <li :for={{label, id} <- @sections}>
+          <a
+            href={"##{id}"}
+            data-nav-link={id}
+            class="block py-2 text-sm font-semibold text-gray-600 border-b-2 border-transparent hover:text-gray-900 aria-[current=true]:text-gray-900 aria-[current=true]:border-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary rounded-xs transition-colors"
+          >
+            {label}
+          </a>
+        </li>
+      </ul>
+
+      <button
+        type="button"
+        onclick={"document.getElementById('#{@modal_id}').showModal()"}
+        data-nav-book
+        data-pixel-event="Lead"
+        data-pixel-source="top_bar"
+        class="btn btn-primary btn-md px-3.5 sm:px-5 rounded-full shadow-sm whitespace-nowrap"
+      >
+        Book free session
+      </button>
+
+      <details data-nav-menu class="group lg:hidden">
+        <summary
+          aria-label="Menu"
+          class="btn btn-ghost btn-circle size-11 text-gray-800 list-none [&::-webkit-details-marker]:hidden"
+        >
+          <.icon name="hero-bars-3" class="size-6 group-open:hidden" />
+          <.icon name="hero-x-mark" class="size-6 hidden group-open:block" />
+        </summary>
+        <ul
+          class="absolute inset-x-0 top-full bg-white border-b border-base-300 shadow-lg px-4 sm:px-6 pb-2"
+          aria-label="Page sections"
+        >
+          <li :for={{label, id} <- @sections} class="border-t border-base-300/70 first:border-t-0">
+            <a
+              href={"##{id}"}
+              data-nav-link={id}
+              class="flex items-center justify-between py-4 text-lg font-semibold text-gray-800 aria-[current=true]:text-primary"
+            >
+              {label}
+            </a>
+          </li>
+        </ul>
+      </details>
+    </div>
+    """
+  end
+
   @doc """
   Renders the WhatsApp SVG icon.
 

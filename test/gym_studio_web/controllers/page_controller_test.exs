@@ -406,4 +406,45 @@ defmodule GymStudioWeb.PageControllerTest do
       refute response =~ ~s(href="#contact")
     end
   end
+
+  describe "top bar (#155)" do
+    setup %{conn: conn} do
+      %{doc: conn |> get(~p"/") |> html_response(200) |> LazyHTML.from_document()}
+    end
+
+    test "links to each section, and every target exists on the page", %{doc: doc} do
+      for {label, id} <- GymStudioWeb.Layouts.landing_sections() do
+        links = LazyHTML.query(doc, ~s([data-landing-nav] a[href="##{id}"]))
+
+        # One in the desktop row, one in the phone menu.
+        assert Enum.count(links) == 2, "expected two links to ##{id}"
+        assert LazyHTML.text(links) =~ label
+        assert Enum.count(LazyHTML.query(doc, ~s(section[id="#{id}"]))) == 1
+      end
+    end
+
+    test "has a booking button that opens the branch chooser", %{doc: doc} do
+      button = LazyHTML.query(doc, "[data-landing-nav] button[data-nav-book]")
+
+      assert LazyHTML.text(button) =~ "Book free session"
+
+      assert LazyHTML.attribute(button, "onclick") ==
+               ["document.getElementById('whatsapp-modal').showModal()"]
+
+      assert Enum.count(LazyHTML.query(doc, "dialog#whatsapp-modal")) == 1
+    end
+
+    test "puts the links behind a menu button on phones", %{doc: doc} do
+      assert Enum.count(LazyHTML.query(doc, "[data-landing-nav] details[data-nav-menu] summary")) ==
+               1
+
+      assert Enum.count(LazyHTML.query(doc, "details[data-nav-menu] a[data-nav-link]")) ==
+               length(GymStudioWeb.Layouts.landing_sections())
+    end
+
+    test "only shows on the home page", %{conn: conn} do
+      html = conn |> get(~p"/offline") |> html_response(200)
+      refute html =~ "data-landing-nav"
+    end
+  end
 end
