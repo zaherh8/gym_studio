@@ -28,10 +28,12 @@ import { init as initCountUp } from "./count_up"
 import { init as initTrainerCarousel } from "./trainer_carousel"
 import { DisplayRotator } from "./display_rotator"
 import { init as initLandingNav } from "./landing_nav"
+import { init as initWhatsAppMessage } from "./whatsapp_message"
 initTestimonialCarousel()
 initCountUp()
 initTrainerCarousel()
 initLandingNav()
+initWhatsAppMessage()
 
 /**
  * ProgressChart hook — renders a Chart.js line chart from data passed

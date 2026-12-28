@@ -5,6 +5,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.15.0] - 2026-12-28
+
+### Added
+- Booking buttons open WhatsApp with "Hi, I want to book my free first session." (#156)
+- Plan buttons open WhatsApp with the plan name, e.g. "Hi, I am interested in the Starter plan."
+- Call and WhatsApp buttons in each location card
+
+### Changed
+- Plan buttons now say "Choose Starter", "Choose Standard" and "Choose Premium"
+- The last button on the page says "Book Your Free First Session", same as the first
+
 ## [0.14.1] - 2026-12-28
 
 ### Added

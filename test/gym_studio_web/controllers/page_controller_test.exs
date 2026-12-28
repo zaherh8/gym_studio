@@ -83,11 +83,12 @@ defmodule GymStudioWeb.PageControllerTest do
       refute response =~ "operating_hours"
     end
 
-    test "GET / phone numbers are WhatsApp links", %{conn: conn} do
+    test "GET / location cards link to WhatsApp with the default message", %{conn: conn} do
       conn = get(conn, ~p"/")
       response = html_response(conn, 200)
 
-      # Phone numbers in locations section should link to WhatsApp with pre-filled message
+      # The WhatsApp button in each location card is a general "contact us",
+      # so it keeps the default message (#156).
       assert response =~
                ~s(href="https://wa.me/96170379764?text=Hello%2C%20can%20you%20tell%20me%20more%20about%20the%20service%20you%20provide%20at%20React%3F")
 
@@ -445,6 +446,74 @@ defmodule GymStudioWeb.PageControllerTest do
     test "only shows on the home page", %{conn: conn} do
       html = conn |> get(~p"/offline") |> html_response(200)
       refute html =~ "data-landing-nav"
+    end
+  end
+
+  describe "booking buttons and WhatsApp messages (#156)" do
+    setup %{conn: conn} do
+      %{doc: conn |> get(~p"/") |> html_response(200) |> LazyHTML.from_document()}
+    end
+
+    defp message_buttons(doc, message) do
+      LazyHTML.query(doc, ~s(button[data-wa-message="#{message}"]))
+    end
+
+    test "hero, top bar and final call to action send the booking message", %{doc: doc} do
+      buttons = message_buttons(doc, "Hi, I want to book my free first session.")
+
+      assert Enum.count(buttons) == 3
+
+      for onclick <- LazyHTML.attribute(buttons, "onclick") do
+        assert onclick == "document.getElementById('whatsapp-modal').showModal()"
+      end
+    end
+
+    test "the main booking label is the same in the hero and the final call to action", %{
+      doc: doc
+    } do
+      labels =
+        doc
+        |> LazyHTML.query("button[data-wa-message]")
+        |> Enum.map(&(&1 |> LazyHTML.text() |> String.trim()))
+
+      assert Enum.count(labels, &(&1 == "Book Your Free First Session")) == 2
+      # Short form: the full label does not fit a phone header.
+      assert "Book free session" in labels
+      refute LazyHTML.text(doc) =~ "Get In Touch"
+    end
+
+    test "each plan button names its plan in the label and the message", %{doc: doc} do
+      for plan <- ["Starter", "Standard", "Premium"] do
+        button = message_buttons(doc, "Hi, I am interested in the #{plan} plan.")
+
+        assert Enum.count(button) == 1
+        assert String.trim(LazyHTML.text(button)) == "Choose #{plan}"
+      end
+    end
+
+    test "messages do not name a branch", %{doc: doc} do
+      for message <-
+            LazyHTML.attribute(LazyHTML.query(doc, "[data-wa-message]"), "data-wa-message") do
+        refute message =~ "Horsh Tabet"
+        refute message =~ "Jal El Dib"
+      end
+    end
+
+    test "each location card has a call link and a WhatsApp link to its own number", %{doc: doc} do
+      assert LazyHTML.attribute(LazyHTML.query(doc, "#locations a[data-branch-call]"), "href") ==
+               ["tel:+96170379764", "tel:+96171633970"]
+
+      assert LazyHTML.attribute(
+               LazyHTML.query(doc, "#locations a[data-branch-call]"),
+               "aria-label"
+             ) ==
+               ["Call Horsh Tabet", "Call Jal El Dib"]
+
+      whatsapp = LazyHTML.query(doc, "#locations a[data-branch-whatsapp]")
+
+      assert [horsh_tabet, jal_el_dib] = LazyHTML.attribute(whatsapp, "href")
+      assert horsh_tabet =~ "https://wa.me/96170379764?text=Hello"
+      assert jal_el_dib =~ "https://wa.me/96171633970?text=Hello"
     end
   end
 end
