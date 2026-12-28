@@ -95,6 +95,8 @@ defmodule GymStudioWeb.Layouts do
         type="button"
         onclick={"document.getElementById('#{@modal_id}').showModal()"}
         data-nav-book
+        data-wa-message={GymStudioWeb.WhatsApp.booking_message()}
+        data-wa-modal={@modal_id}
         data-pixel-event="Lead"
         data-pixel-source="top_bar"
         class="btn btn-primary btn-md px-3.5 sm:px-5 rounded-full shadow-sm whitespace-nowrap"
