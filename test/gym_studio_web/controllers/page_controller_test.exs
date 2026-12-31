@@ -555,4 +555,57 @@ defmodule GymStudioWeb.PageControllerTest do
                "Book Your Free First Session"
     end
   end
+
+  describe "reviews carousel (#162)" do
+    setup %{conn: conn} do
+      %{doc: conn |> get(~p"/") |> html_response(200) |> LazyHTML.from_document()}
+    end
+
+    test "has previous and next arrows and keeps the dots", %{doc: doc} do
+      carousel = LazyHTML.query(doc, "#reviews [data-testimonial-carousel]")
+
+      assert LazyHTML.attribute(LazyHTML.query(carousel, "button[data-prev]"), "aria-label") ==
+               ["Previous review"]
+
+      assert LazyHTML.attribute(LazyHTML.query(carousel, "button[data-next]"), "aria-label") ==
+               ["Next review"]
+
+      assert Enum.count(LazyHTML.query(carousel, "button[data-dot]")) == 5
+    end
+
+    test "shows the first review and hides the rest from screen readers", %{doc: doc} do
+      slides = LazyHTML.query(doc, "#reviews [data-slide]")
+
+      assert LazyHTML.attribute(slides, "aria-hidden") == [
+               "false",
+               "true",
+               "true",
+               "true",
+               "true"
+             ]
+    end
+
+    test "stays silent for screen readers while it advances by itself", %{doc: doc} do
+      assert LazyHTML.attribute(LazyHTML.query(doc, "#reviews [data-live]"), "aria-live") == [
+               "off"
+             ]
+    end
+
+    test "links to each branch's Google page in a new tab", %{doc: doc} do
+      links = LazyHTML.query(doc, "#reviews a[data-google-reviews]")
+
+      assert LazyHTML.attribute(links, "href") == [
+               "https://g.page/r/CT7hOB0BEXGQEBM",
+               "https://share.google/xmx3ARSJF6rDCb1kg"
+             ]
+
+      assert LazyHTML.attribute(links, "aria-label") == [
+               "Google reviews for Horsh Tabet",
+               "Google reviews for Jal El Dib"
+             ]
+
+      assert LazyHTML.attribute(links, "target") == ["_blank", "_blank"]
+      assert LazyHTML.text(LazyHTML.query(doc, "#reviews")) =~ "Read more reviews on Google"
+    end
+  end
 end

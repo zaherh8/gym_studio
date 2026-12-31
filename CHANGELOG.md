@@ -5,6 +5,20 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.17.0] - 2026-12-31
+
+### Added
+- Previous and next arrows on the reviews (#162)
+- Buttons to read more reviews on Google, one per branch
+
+### Changed
+- Reviews move on every 7 seconds, and wait while someone is reading or touching them
+- Reviews do not move by themselves when the visitor has reduced motion turned on
+
+### Fixed
+- The page below the reviews no longer jumps when a longer or shorter review appears
+- The first line of a review no longer overlaps the quote mark
+
 ## [0.16.0] - 2026-12-28
 
 ### Changed
