@@ -16,6 +16,7 @@ defmodule GymStudioWeb.PageController do
       tel: "+96170379764",
       whatsapp_url: GymStudioWeb.WhatsApp.url("96170379764"),
       directions_url: "https://www.google.com/maps/place/33.8709623,35.5343566",
+      google_reviews_url: "https://g.page/r/CT7hOB0BEXGQEBM",
       photos: [
         %{
           alt: "React Gym Horsh Tabet member performing kettlebell press",
@@ -30,6 +31,7 @@ defmodule GymStudioWeb.PageController do
       tel: "+96171633970",
       whatsapp_url: GymStudioWeb.WhatsApp.url("96171633970"),
       directions_url: "https://www.google.com/maps/place/33.9069,35.5801",
+      google_reviews_url: "https://share.google/xmx3ARSJF6rDCb1kg",
       photos: [
         %{
           alt: "React Gym Jal El Dib smiling client with trainer during stretching",
